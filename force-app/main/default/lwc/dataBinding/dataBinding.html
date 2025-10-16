@@ -1,0 +1,21 @@
+<template>
+ <lightning-card title="Two way data binding">
+
+  <div class="slds-var-m-around_large">
+    <lightning-input 
+    type="text" 
+    label="Enter your course name" 
+    value={course}
+    onkeyup={changeHandler}>
+  </lightning-input>
+
+      <div class="slds-var-m-around_large">
+       Hello, My name is {fullname} and I am learning {course} 
+      </div>
+  </div>
+
+  
+   
+  </lightning-card>
+    
+</template>

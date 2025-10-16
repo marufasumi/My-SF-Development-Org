@@ -1,0 +1,43 @@
+<template>
+  <lightning-card title="Case Record Form">
+      <div class="slds-p-around_medium">
+          <!-- Display fields for new/edit case record -->
+          <lightning-input
+              label="Subject"
+              value={caseRecord.Subject}
+              onchange={handleFieldChange}
+              data-id="Subject"
+              required>
+          </lightning-input>
+
+          <lightning-input
+              label="Description"
+              value={caseRecord.Description}
+              onchange={handleFieldChange}
+              data-id="Description">
+          </lightning-input>
+
+          <!-- Submit button for new records or save changes -->
+          <lightning-button
+              label="Submit"
+              onclick={handleSubmit}
+              variant="brand">
+          </lightning-button>
+
+          <!-- Edit and Delete buttons for existing records -->
+          <template if:true={recordId}>
+              <lightning-button
+                  label="Edit"
+                  onclick={toggleEditMode}
+                  variant="neutral">
+              </lightning-button>
+
+              <lightning-button
+                  label="Delete"
+                  onclick={handleDelete}
+                  variant="destructive">
+              </lightning-button>
+          </template>
+      </div>
+  </lightning-card>
+</template>
